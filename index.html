@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise - Budget Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="brand" href="#">SpendWise</a>
+            <span class="tagline">Take control of your money</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <p class="eyebrow">PERSONAL FINANCE DASHBOARD</p>
+            <h1>Welcome to SpendWise</h1>
+            <p>Track your expenses, monitor your budget,
+                and make smarter spending decisions.</p>
+        </section>
+
+        <!-- Budget Section -->
+        <section class="budget-panel panel">
+            <div>
+                <h2>Set Your Monthly Budget</h2>
+                <p>Enter the maximum amount you plan to spend.</p>
+            </div>
+
+            <form id="budget-form" class="inline-form">
+                <label class="sr-only" for="budget-input">
+                    Monthly Budget
+                </label>
+
+                <input
+                    type="number"
+                    id="budget-input"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Enter budget"
+                    required
+                >
+
+                <button type="submit">Set Budget</button>
+            </form>
+        </section>
+
+        <!-- Dashboard Summary -->
+        <section class="summary-grid">
+
+            <article class="summary-card">
+                <span class="summary-label">Monthly Budget</span>
+                <strong id="budget-total">KSh 0.00</strong>
+            </article>
+
+            <article class="summary-card">
+                <span class="summary-label">Total Expenses</span>
+                <strong id="expense-total">KSh 0.00</strong>
+            </article>
+
+            <article class="summary-card">
+                <span class="summary-label">Remaining Balance</span>
+                <strong id="remaining-total">KSh 0.00</strong>
+            </article>
+
+        </section>
+
+        <p id="budget-message" class="feedback" role="status">
+            Set a budget to begin tracking your spending.
+        </p>
+
+        <section class="content-grid">
+
+            <!-- Add Expense Form -->
+            <section class="panel">
+
+                <h2>Add an Expense</h2>
+                <p class="muted">
+                    Record each purchase to keep your dashboard updated.
+                </p>
+
+                <form id="expense-form" class="expense-form">
+
+                    <div class="field">
+                        <label for="expense-name">
+                            Expense Description
+                        </label>
+
+                        <input
+                            type="text"
+                            id="expense-name"
+                            placeholder="e.g. Transport"
+                            maxlength="60"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="expense-amount">
+                            Amount (KSh)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="expense-amount"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="e.g. 500"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="expense-category">
+                            Category
+                        </label>
+
+                        <select id="expense-category" required>
+                            <option value="">Choose a category</option>
+                            <option>Food</option>
+                            <option>Transport</option>
+                            <option>Shopping</option>
+                            <option>Bills</option>
+                            <option>Education</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <button type="submit">Add Expense</button>
+
+                </form>
+            </section>
+
+            <!-- Expense Records -->
+            <section class="panel">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Expense Records</h2>
+                        <p class="muted">
+                            Your recorded spending appears here.
+                        </p>
+                    </div>
+
+                    <button
+                        id="clear-expenses"
+                        class="button-secondary"
+                        type="button"
+                    >
+                        Clear All
+                    </button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="expense-list">
+                            <tr class="empty-row">
+                                <td colspan="4">
+                                    No expenses yet. Add your first expense.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            SpendWise &copy; <span id="current-year"></span>
+            | Spend thoughtfully.
+        </div>
+    </footer>
+
+</body>
+</html>
